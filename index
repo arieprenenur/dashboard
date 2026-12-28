@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring ADM-SAP (Static Refresh)</title>
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0b1020;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="frame" src="http://192.168.18.220:8084/monitoring/?customer=ADM-SAP&date=2027-01-04"></iframe>
+  <script>
+    const TARGET_URL = "http://192.168.18.220:8084/monitoring/?customer=ADM-SAP&date=2027-01-04";
+    const INTERVAL_MS = 30000;
+    const frame = document.getElementById("frame");
+
+    setInterval(() => {
+      // Tambah cache-buster opsional jika server meng-cache halaman
+      const sep = TARGET_URL.includes("?") ? "&" : "?";
+      frame.src = `${TARGET_URL}${sep}_t=${Date.now()}`;
+    }, INTERVAL_MS);
+  </script>
+</body>
+</html>
